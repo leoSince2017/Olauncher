@@ -18,6 +18,12 @@ issue 1 如果到了晚上10点，则将手机调为灰度模式。
 adb shell pm grant <包名> android.permission.WRITE_SECURE_SETTINGS
 ```
 
+实际上是：
+``` shell
+adb shell pm grant app.olauncher.debug android.permission.WRITE_SECURE_SETTINGS
+
+```
+
 之后 App 里就直接调用：
 
 ```

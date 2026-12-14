@@ -1,4 +1,9 @@
 <resources>
+
+    <string name="grayscale_test" translatable="false">Grayscale (test)</string>
+    <string name="grayscale_permission_missing" translatable="false">未授权 WRITE_SECURE_SETTINGS，请用 adb grant</string>
+
+
     <string name="app_name" translatable="false">Olauncher</string>
     <string name="github" translatable="false">Github</string>
     <string name="lock_layout_description" translatable="false">lock layout description to be used a unique id to lock screen</string>

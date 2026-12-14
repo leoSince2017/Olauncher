@@ -47,6 +47,7 @@ import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
 import app.olauncher.helper.showToast
 import app.olauncher.listener.DeviceAdmin
+import app.olauncher.helper.GrayscaleHelper
 
 class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
@@ -121,6 +122,20 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.textSizeValue -> showTextSizeDialog()
             R.id.boldFont -> toggleBoldFont()
 
+            R.id.grayscaleTest -> {
+                val ok = GrayscaleHelper.toggleGrayscale(requireContext())
+                if (ok) {
+                    val enabled = Settings.Secure.getInt(
+                        requireContext().contentResolver,
+                        "accessibility_display_daltonizer_enabled", 0
+                    ) == 1
+                    requireContext().showToast(if (enabled) "Grayscale ON" else "Grayscale OFF")
+                } else {
+                    requireContext().showToast(getString(R.string.grayscale_permission_missing))
+                }
+            }
+
+
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
 
@@ -191,6 +206,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.appThemeText.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
+        binding.grayscaleTest?.setOnClickListener(this)
 
         binding.share.setOnClickListener(this)
         binding.rate.setOnClickListener(this)
