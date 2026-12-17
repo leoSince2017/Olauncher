@@ -32,6 +32,7 @@ import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.isPrivateSpaceLocked
 import app.olauncher.helper.showToast
 import app.olauncher.helper.usageStats.EventLogWrapper
+import app.olauncher.helper.GrayscaleHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -83,6 +84,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             Constants.FLAG_HIDDEN_APPS -> {
+                GrayscaleHelper.applyGrayscaleByTime(appContext)   // 根据时间变成灰度
                 if (appModel is AppModel.App) {
                     launchApp(appModel.appPackage, appModel.activityClassName, appModel.user)
                 }
